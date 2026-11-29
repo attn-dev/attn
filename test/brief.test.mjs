@@ -72,8 +72,8 @@ test('the diff table numbers old and new lines from the hunk header and escapes 
 test('light and dark: Auto follows the system, and the switch overrides it either way', () => {
   const css = themeCss(themes.attn);
   assert.match(css, /^:root \{ --bg:#f5f6f8;[^}]*color-scheme:light; \}/);
-  assert.match(css, /@media \(prefers-color-scheme: dark\) \{ :root:not\(\[data-mode="light"\]\):not\(:has\(#mode-light:checked\)\) \{ --bg:#14161a;/);
-  assert.match(css, /\n:root:has\(#mode-dark:checked\) \{ --bg:#14161a;[^}]*color-scheme:dark; \}/);
+  assert.match(css, /@media \(prefers-color-scheme: dark\) \{ :root:not\(\[data-mode="light"\]\):not\(:has\(#mode-light:checked\)\) \{ --bg:#0a0a0a;/);
+  assert.match(css, /\n:root:has\(#mode-dark:checked\) \{ --bg:#0a0a0a;[^}]*color-scheme:dark; \}/);
   const page = (mode) => briefHtml(report, new Map(), { mode });
   assert.match(page(), /<input type="radio" name="mode" id="mode-auto" checked><label for="mode-auto">Auto<\/label>/);
   assert.match(page('dark'), /id="mode-dark" checked>/);
@@ -84,7 +84,7 @@ test('light and dark: Auto follows the system, and the switch overrides it eithe
 
 test('in dark mode the mark flips to a light tile, as in the brand lockup', () => {
   assert.equal(themes.attn.light['mark-bg'], '#14161a');
-  assert.equal(themes.attn.dark['mark-bg'], '#f3f4f6');
+  assert.equal(themes.attn.dark['mark-bg'], '#f2f2f2');
   assert.equal(themes.attn.dark.brand, themes.attn.light.brand);
 });
 
@@ -111,7 +111,7 @@ test('the saved mode is applied before anything is drawn, so the intro uses it t
   assert.ok(page.indexOf(`<script>${headScript}</script>`) < page.indexOf('<style>'));
   assert.ok(page.indexOf('<style>') < page.indexOf('class="intro"'));
   const css = themeCss(themes.attn);
-  assert.match(css, /\n:root\[data-mode="dark"\] \{ --bg:#14161a;/);
+  assert.match(css, /\n:root\[data-mode="dark"\] \{ --bg:#0a0a0a;/);
   assert.match(css, /\n:root\[data-mode="light"\] \{ --bg:#f5f6f8;/);
   assert.match(headScript, /localStorage\.getItem\('attn-mode'\)/);
   assert.match(bodyScript, /localStorage\.setItem\('attn-mode',m\)/);
@@ -139,4 +139,12 @@ test('text sizes come from density tokens; only the brand lockup sets its own', 
   const literal = [...componentCss.matchAll(/font-size:(\d[^;]*);/g)].map((m) => m[1]).sort();
   assert.deepEqual(literal, ['17px', '24px', '64px']); // intro tagline, wordmark, intro wordmark
   assert.doesNotMatch(componentCss, /font:\d/);
+});
+
+test('dark mode surfaces are shades of black: neutral greys with no colour cast', () => {
+  const neutral = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return r === g && g === b; };
+  for (const theme of Object.values(themes)) {
+    for (const token of ['bg', 'surface', 'head', 'line', 'muted', 'ink']) assert.ok(neutral(theme.dark[token]), `${theme.name} dark ${token} ${theme.dark[token]}`);
+    assert.ok(parseInt(theme.dark.bg.slice(1, 3), 16) < parseInt(theme.dark.surface.slice(1, 3), 16)); // cards sit above the page
+  }
 });
