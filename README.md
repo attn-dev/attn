@@ -2,6 +2,10 @@
   <img src="assets/brand/hero.png" alt="attn. Attention for what's at stake. AI writes more code than people can read; attn shows you which changes need your judgment, and proves which ones don't." width="880">
 </p>
 
+<p align="center">
+  <img src="assets/demo.svg" alt="attn reviewing a pull request: the brief builds up tier by tier, showing critical, high, medium and low changes and why the riskiest one matters, then switches between light and dark mode." width="880">
+</p>
+
 # attn
 
 **Attention for what's at stake.**

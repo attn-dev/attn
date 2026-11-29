@@ -148,3 +148,14 @@ test('dark mode surfaces are shades of black: neutral greys with no colour cast'
     assert.ok(parseInt(theme.dark.bg.slice(1, 3), 16) < parseInt(theme.dark.surface.slice(1, 3), 16)); // cards sit above the page
   }
 });
+
+test('the README demo is current with the theme, self-contained, and still without animation', async () => {
+  const { demoSvg } = await import('../tools/build-demo.mjs');
+  const file = readFileSync(new URL('../assets/demo.svg', import.meta.url), 'utf8');
+  assert.equal(file, demoSvg, 'run: node tools/build-demo.mjs');
+  assert.doesNotMatch(file, /<script|<image|href=|url\(|@import/);
+  assert.match(file, /prefers-reduced-motion: no-preference/);
+  assert.match(file, /\.dark, \.intro \{ opacity:0; \}/); // the still image is the finished light page
+  for (const tier of ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW']) assert.match(file, new RegExp(`>${tier} · \\d+<`));
+  assert.match(readFileSync(new URL('../README.md', import.meta.url), 'utf8'), /hero\.png[\s\S]*?<img src="assets\/demo\.svg"[\s\S]*?\n# attn\n/);
+});
