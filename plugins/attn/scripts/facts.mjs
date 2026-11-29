@@ -2,9 +2,9 @@
 // attn facts: read-only lookups the judge uses instead of guessing.
 // Everything is read from the PR's head commit (no checkout needed), and every output line can be cited.
 //
-//   node facts.mjs refs <symbol>             who mentions this name, grouped by top folder
-//   node facts.mjs history <path>            6 months of commits, reverts and churn
-//   node facts.mjs owners <path>             CODEOWNERS, last match wins
+//   node facts.mjs refs <symbol>...          who mentions each name, grouped by top folder
+//   node facts.mjs history <path>...         6 months of commits, reverts and churn
+//   node facts.mjs owners <path>...          CODEOWNERS, last match wins
 //   node facts.mjs show <path> <start> <end> numbered lines at the head commit
 //
 // The head commit comes from the latest collect run; override with --run <dir> or --rev <commit>.
@@ -98,4 +98,6 @@ try {
   head = arg(argv, '--rev') ? git(['rev-parse', '--verify', `${arg(argv, '--rev')}^{commit}`]).trim()
     : readJson(path.join(runDir(arg(argv, '--run')), 'changes.json')).target.head;
 } catch (e) { fail(e.message.split('\n')[0]); }
-console.log(commands[command](head, ...rest).join('\n'));
+// refs, history and owners take several names or paths in one call, so the judge never needs a shell loop.
+const lookups = command === 'show' || rest.length < 2 ? [rest] : rest.map((one) => [one]);
+console.log(lookups.map((args) => commands[command](head, ...args).join('\n')).join('\n\n'));

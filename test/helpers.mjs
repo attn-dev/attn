@@ -21,7 +21,7 @@ export function makeRepo() {
     git('add', '-A'); git('commit', '-qm', message);
   };
   const run = (script, ...args) => execFileSync('node', [join(SCRIPTS, script), ...args], { cwd: dir, encoding: 'utf8', stdio: 'pipe' });
-  const latest = (file) => JSON.parse(readFileSync(join(readFileSync(join(dir, '.git/attn/latest'), 'utf8').trim(), file), 'utf8'));
+  const latest = (file) => JSON.parse(readFileSync(join(readFileSync(join(dir, '.attn/runs/latest'), 'utf8').trim(), file), 'utf8'));
   git('init', '-q', '-b', 'main');
   return { dir, git, commit, run, latest, cleanup: () => rmSync(dir, { recursive: true, force: true }) };
 }

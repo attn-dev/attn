@@ -82,14 +82,14 @@ attn · #7096 feat: add routerOptions.compile … · blast radius high · 14 cha
 2 need you (0 critical, 2 high): find-my-way exempted from the 7-day release-age guard · Request routing is no longer a bound function
 5 medium · 7 low (4 proven, 1 not read, 2 judged)
 every judgment kept has a valid citation
-brief: /path/to/repo/.git/attn/pr-7096-c2a4e846/review.html
+brief: /path/to/repo/.attn/runs/pr-7096-c2a4e846/review.html
 ```
 
 Open `review.html` in a browser.
 
 ### What you get
 
-Each run writes a folder under `.git/attn/` in the reviewed repo. It is inside `.git`, so it is never committed.
+Each run writes a folder under `.attn/runs/` in the reviewed repo. That folder ignores itself, so it never shows in `git status` and cannot be committed by accident.
 
 | File | What it is |
 |---|---|
@@ -160,7 +160,7 @@ The skill runs three scripts. You can run them directly from inside the reposito
 ATTN=/path/to/attn/plugins/attn/scripts
 
 node $ATTN/collect.mjs 482                        # or a PR URL, or --base main --head feature/x
-node $ATTN/facts.mjs refs issueToken              # who mentions a name, grouped by folder
+node $ATTN/facts.mjs refs issueToken signToken    # who mentions each name, grouped by folder
 node $ATTN/facts.mjs history src/auth/tokens.js   # 6 months of commits, reverts and churn
 node $ATTN/facts.mjs owners src/auth/tokens.js    # CODEOWNERS, last match wins
 node $ATTN/facts.mjs show src/auth/tokens.js 40 72

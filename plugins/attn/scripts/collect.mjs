@@ -7,7 +7,7 @@
 //   node collect.mjs https://github.com/o/r/pull/482
 //   node collect.mjs --base main --head feature/x
 //
-// Writes <git-dir>/attn/<run>/changes.json and prints a short summary.
+// Writes <repo>/.attn/runs/<run>/changes.json and prints a short summary.
 import path from 'node:path';
 import { mkdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';

@@ -19,6 +19,8 @@ Input: $ARGUMENTS
 - **Never guess dependents.** If a change touches a name other code could use, run `refs` before choosing a tier.
 - **Cite only lines you have read**, from the diff or from `show`. Line numbers are those of the file at the PR's head commit.
 - **Write only `judgments.json` in the run folder.** Do not edit the repository, post to GitHub, approve or merge.
+- **Run each script as one plain command, exactly in the forms shown below.** No shell variables, loops, pipes, `cd`, `&&` or `;`: only the plain forms are pre-approved, and anything else is blocked. To look up several things, pass several arguments.
+- **Use only the Write tool for `judgments.json`**, with the run folder path collect printed. Do not copy the run folder or write anywhere else.
 - If a script fails, show its error and stop. Do not fall back to reviewing by hand.
 
 ## Steps
@@ -31,7 +33,7 @@ Run collect from inside the repository:
 - A branch name: `node ${CLAUDE_PLUGIN_ROOT}/scripts/collect.mjs --head <branch>`
 - No input: `node ${CLAUDE_PLUGIN_ROOT}/scripts/collect.mjs` (the current branch against the default branch)
 
-It prints a run folder. Read `<run folder>/changes.json`. Each change has an `id`, `file`, `symbol`, `lines` (at the head commit), a `diff`, and `proven` (null means you judge it).
+It prints a run folder (under `.attn/runs/` in the repository). Read `<run folder>/changes.json`. Each change has an `id`, `file`, `symbol`, `lines` (at the head commit), a `diff`, and `proven` (null means you judge it).
 
 ### 2. Read the rubric
 
@@ -44,9 +46,9 @@ Judge all of them, however many there are. For each one:
 1. Read its diff. If the diff ends with "… N more lines", read the rest with `show` before deciding.
 2. Work out what the system does differently after this change. If you cannot tell, that is medium or higher.
 3. Look up the facts you need:
-   - `node ${CLAUDE_PLUGIN_ROOT}/scripts/facts.mjs refs <symbol>` for every changed function, type, field, route, config key or exported name.
-   - `node ${CLAUDE_PLUGIN_ROOT}/scripts/facts.mjs history <path>` for churn and reverts.
-   - `node ${CLAUDE_PLUGIN_ROOT}/scripts/facts.mjs owners <path>` for changes you rate critical or high.
+   - `node ${CLAUDE_PLUGIN_ROOT}/scripts/facts.mjs refs <symbol> [<symbol> ...]` for every changed function, type, field, route, config key or exported name.
+   - `node ${CLAUDE_PLUGIN_ROOT}/scripts/facts.mjs history <path> [<path> ...]` for churn and reverts.
+   - `node ${CLAUDE_PLUGIN_ROOT}/scripts/facts.mjs owners <path> [<path> ...]` for changes you rate critical or high.
    - `node ${CLAUDE_PLUGIN_ROOT}/scripts/facts.mjs show <path> <start> <end>` to read surrounding code or a caller.
 4. Pick the tier from the rubric. When two tiers fit, take the higher one.
 
