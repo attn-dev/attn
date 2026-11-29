@@ -16,7 +16,7 @@ export function diffTable(text) {
 }
 
 export const css = `
-table.diff { width:100%; border-collapse:collapse; line-height:1.65; font-family:var(--font-mono); font-size:13px; }
+table.diff { width:100%; border-collapse:collapse; line-height:var(--code-leading); font-family:var(--font-mono); font-size:var(--code); }
 table.diff td { padding:0 10px; white-space:pre; vertical-align:top; }
 table.diff td.n { width:1%; min-width:44px; text-align:right; color:var(--muted); user-select:none; padding-left:16px; }
 table.diff td.s { width:1%; user-select:none; padding:0 4px; }

@@ -18,7 +18,7 @@ export const css = `
   .intro .mark, .intro .wordmark, .intro p { animation:intro-in .5s ease both; }
   .intro .wordmark { animation-delay:.12s; } .intro p { animation-delay:.28s; }
   .intro .halo { transform-origin:70px 30px; animation:intro-pulse .9s ease .35s both; }
-  .layout { animation:intro-in .5s ease ${HOLD} both; }
+  .intro ~ .layout { animation:intro-in .5s ease ${HOLD} both; } /* only when the intro is on the page */
 }
 @keyframes intro-in { from { opacity:0; transform:translateY(6px); } }
 @keyframes intro-out { to { opacity:0; visibility:hidden; } }

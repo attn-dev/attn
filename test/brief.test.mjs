@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { themes, TOKENS, resolveTheme, themeCss } from '../plugins/attn/scripts/brief/themes/index.mjs';
+import { densities, DENSITY_TOKENS, resolveDensity } from '../plugins/attn/scripts/brief/themes/density.mjs';
 import { componentCss, briefHtml } from '../plugins/attn/scripts/brief/index.mjs';
 import { pill, dot } from '../plugins/attn/scripts/brief/components/tier.mjs';
 import { mark, markFile } from '../plugins/attn/scripts/brief/components/logo.mjs';
@@ -23,7 +24,7 @@ for (const [name, theme] of Object.entries(themes)) {
 
 test('components never name a colour: they style themselves through theme tokens only', () => {
   assert.doesNotMatch(componentCss, /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
-  const allowed = new Set([...TOKENS, 'font-sans', 'font-mono', 'radius-card', 'radius-control']);
+  const allowed = new Set([...TOKENS, ...DENSITY_TOKENS, 'font-sans', 'font-mono', 'radius-card', 'radius-control']);
   const used = new Set([...componentCss.matchAll(/var\(--([a-z-]+)\)/g)].map((m) => m[1]));
   assert.deepEqual([...used].filter((token) => !allowed.has(token)), []);
 });
@@ -99,7 +100,7 @@ test('the brand intro covers the page briefly, then the results fade in', () => 
   assert.match(page, /<body><div class="intro" aria-hidden="true"><svg class="mark" width="88"[\s\S]*?<span class="wordmark">attn<i>\.<\/i><\/span><p>Attention for what's at stake\.<\/p><\/div><\/div><div class="layout">/);
   assert.match(componentCss, /\.intro \{[^}]*display:none;/); // hidden unless motion is welcome
   assert.match(componentCss, /prefers-reduced-motion: no-preference\) \{\s*\.intro \{ display:flex; animation:intro-out/);
-  assert.match(componentCss, /\.layout \{ animation:intro-in [^}]*both; \}/);
+  assert.match(componentCss, /\.intro ~ \.layout \{ animation:intro-in [^}]*both; \}/); // no wait when the intro is off
   assert.match(componentCss, /@keyframes intro-out \{ to \{ opacity:0; visibility:hidden; \} \}/);
   assert.deepEqual(scriptsIn(page), [headScript, bodyScript]);
   assert.doesNotMatch(briefHtml(report, new Map(), { intro: false }), /class="intro"/);
@@ -123,4 +124,19 @@ test('the page allows only its two fixed scripts, by hash, and no network at all
   assert.ok(page.includes(`<meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy}">`));
   assert.ok(page.indexOf('Content-Security-Policy') < page.indexOf('<script>'));
   assert.doesNotMatch(headScript + bodyScript, /\$\{|<|>/); // fixed text: nothing is ever interpolated into the scripts
+});
+
+test('density is data too: both define the same tokens, and compact is the default', () => {
+  assert.deepEqual(Object.keys(densities.comfortable).sort(), [...DENSITY_TOKENS].sort());
+  assert.match(themeCss(themes.attn), /--text:14px; [\s\S]*--code:12px;/);
+  assert.match(themeCss(themes.attn, resolveDensity('comfortable')), /--text:15px; [\s\S]*--code:13px;/);
+  assert.match(briefHtml(report, new Map()), /--display:30px;/);
+  assert.match(briefHtml(report, new Map(), { density: 'comfortable' }), /--display:40px;/);
+  assert.throws(() => resolveDensity('huge'), /Unknown density "huge"\. Available densities: compact, comfortable\./);
+});
+
+test('text sizes come from density tokens; only the brand lockup sets its own', () => {
+  const literal = [...componentCss.matchAll(/font-size:(\d[^;]*);/g)].map((m) => m[1]).sort();
+  assert.deepEqual(literal, ['17px', '24px', '64px']); // intro tagline, wordmark, intro wordmark
+  assert.doesNotMatch(componentCss, /font:\d/);
 });

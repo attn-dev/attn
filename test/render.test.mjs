@@ -151,3 +151,11 @@ test('render --intro off leaves the brand intro out', () => {
   repo.run('render.mjs', '--intro', 'off');
   assert.doesNotMatch(readFileSync(join(runFolder, 'review.html'), 'utf8'), /class="intro"/);
 });
+
+test('render --density switches between compact and comfortable', () => {
+  repo.run('render.mjs');
+  assert.match(readFileSync(join(runFolder, 'review.html'), 'utf8'), /--text:14px;/);
+  repo.run('render.mjs', '--density', 'comfortable');
+  assert.match(readFileSync(join(runFolder, 'review.html'), 'utf8'), /--text:15px;/);
+  assert.throws(() => repo.run('render.mjs', '--density', 'huge'), /Unknown density/);
+});

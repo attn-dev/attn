@@ -18,11 +18,11 @@ export const problems = (list) => (list.length
 
 export const css = `
 .meta { color:var(--muted); margin:0 0 4px; }
-h1 { font-size:40px; line-height:1.1; letter-spacing:-0.03em; margin:0; }
+h1 { font-size:var(--display); line-height:1.1; letter-spacing:-0.03em; margin:0; }
 .title { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px; }
 .radius { display:flex; align-items:center; gap:8px; color:var(--muted); white-space:nowrap; }
-.radius .pill { font-size:15px; padding:3px 14px; }
-.bar { display:flex; gap:3px; height:14px; margin:16px 0 8px; } .bar i { border-radius:3px; min-width:4px; }
+.radius .pill { font-size:var(--text); padding:3px 14px; }
+.bar { display:flex; gap:3px; height:12px; margin:14px 0 8px; } .bar i { border-radius:3px; min-width:4px; }
 .legend { display:flex; flex-wrap:wrap; gap:4px 22px; color:var(--muted); }
 ${TIERS.map((t) => `.bar .${t} { background:var(--${t}); } .legend .${t} b { color:var(--${t}-ink); }`).join('\n')}
 .problems { border:1px solid var(--critical); background:var(--critical-soft); color:var(--critical-ink); border-radius:var(--radius-control); padding:12px 18px; }

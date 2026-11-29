@@ -22,7 +22,7 @@ plugins/attn/
   schema/                   changes.json, judgments.json, report.json
   scripts/collect.mjs       PR/branch -> changes.json (+ proofs)
   scripts/facts.mjs         refs | history | owners | show
-  scripts/render.mjs        -> report.json, brief.md, review.html [--theme attn|contrast] [--mode auto|light|dark] [--intro off]
+  scripts/render.mjs        -> report.json, brief.md, review.html [--theme attn|contrast] [--density compact|comfortable] [--mode auto|light|dark] [--intro off]
   scripts/brief/            the HTML brief
     themes/                 colours, fonts, radii as data; one file per theme, registered in index.mjs
     model.mjs               view model, worked out once from the report
@@ -35,7 +35,8 @@ action.yml                  (M6)
 test/                       node:test + fixture repos built in temp dirs
 
 ## HTML brief rules
-- Components never name a colour, font or radius. They use theme tokens only: var(--token).
+- Components never name a colour, font, radius, text size or card spacing. They use tokens only: var(--token). Colours come from themes/, sizes and spacing from themes/density.mjs.
+- Density (compact, comfortable) is separate from theme, so any theme works at any density. compact is the default.
 - A new theme is one file in themes/ that spreads attn.mjs and overrides tokens. Light and dark define the same tokens.
 - A new piece of UI is a new file in components/ with its own css export, added to index.mjs.
 - Every theme has a light and a dark mode. The page's Auto / Light / Dark switch is radio buttons read with :has().
