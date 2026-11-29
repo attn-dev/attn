@@ -21,12 +21,13 @@ export default {
     'brand-soft': '#fdeee7', 'brand-ink': '#8a3413',
   },
   dark: {
-    bg: '#14161a', surface: '#1b1e24', head: '#20242b', ink: '#f3f4f6', muted: '#9aa1b0', line: '#2e333d', link: '#a79fff',
-    brand: '#ee774f', 'mark-bg': '#f3f4f6', 'mark-dot': '#c8cbd3',
+    // Dark mode is built from neutral blacks: no blue or brown cast in the surfaces. Colour is kept for meaning only.
+    bg: '#0a0a0a', surface: '#141414', head: '#1b1b1b', ink: '#f2f2f2', muted: '#a3a3a3', line: '#2a2a2a', link: '#a79fff',
+    brand: '#ee774f', 'mark-bg': '#f2f2f2', 'mark-dot': '#c4c4c4',
     ...tiers,
-    'critical-soft': '#3d1a17', 'critical-ink': '#ffb4ab', 'high-soft': '#3b2317', 'high-ink': '#ffc2a6',
-    'medium-soft': '#3a300f', 'medium-ink': '#f6d778', 'low-soft': '#1c2747', 'low-ink': '#bccbff',
-    add: '#14301f', 'add-ink': '#a6e3b8', del: '#3a1d17', 'del-ink': '#ffb9a5',
-    'brand-soft': '#33241d', 'brand-ink': '#ffc2a6',
+    'critical-soft': '#2e1412', 'critical-ink': '#ffb4ab', 'high-soft': '#2c1a11', 'high-ink': '#ffc2a6',
+    'medium-soft': '#2a230c', 'medium-ink': '#f6d778', 'low-soft': '#161d33', 'low-ink': '#bccbff',
+    add: '#10261a', 'add-ink': '#a6e3b8', del: '#2e1613', 'del-ink': '#ffb9a5',
+    'brand-soft': '#261b15', 'brand-ink': '#ffc2a6',
   },
 };
