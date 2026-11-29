@@ -2,6 +2,7 @@
 // (start by spreading it), and add it here. test/brief.test.mjs checks every theme defines every token.
 import attn from './attn.mjs';
 import contrast from './contrast.mjs';
+import { densities } from './density.mjs';
 
 export const themes = { attn, contrast };
 export const TOKENS = Object.keys(attn.light);
@@ -12,9 +13,9 @@ export function resolveTheme(name = 'attn') {
 }
 
 // Tokens become CSS custom properties, once for light and once for dark. Components read them with var(--token) and never name a colour.
-export function themeCss(theme) {
+export function themeCss(theme, density = densities.compact) {
   const vars = (tokens) => Object.entries(tokens).map(([key, value]) => `--${key}:${value};`).join(' ');
-  const shape = `--font-sans:${theme.fonts.sans}; --font-mono:${theme.fonts.mono}; --radius-card:${theme.radius.card}; --radius-control:${theme.radius.control};`;
+  const shape = `--font-sans:${theme.fonts.sans}; --font-mono:${theme.fonts.mono}; --radius-card:${theme.radius.card}; --radius-control:${theme.radius.control}; ${vars(density)}`;
   // Dark applies when the system asks for it, unless the choice is Light; a choice of Dark always wins.
   // The choice is read two ways: the switch's radio buttons through :has() (components/mode.mjs), and
   // data-mode on <html>, which the page's script sets from the saved choice before anything is drawn.

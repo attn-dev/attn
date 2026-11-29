@@ -3,7 +3,7 @@
 // report.json, brief.md and review.html in the run folder. The model's output is data: anything invalid, unknown
 // or uncited is dropped here, and a tier can only move up from what the model said.
 //
-//   node render.mjs [--run <dir>] [--theme attn|contrast] [--mode auto|light|dark] [--intro off]
+//   node render.mjs [--run <dir>] [--theme attn|contrast] [--density compact|comfortable] [--mode auto|light|dark] [--intro off]
 import path from 'node:path';
 import { writeFileSync } from 'node:fs';
 import { briefHtml } from './brief/index.mjs';
@@ -126,7 +126,7 @@ const report = {
   summary: oneLine(judged.pr_summary), blast_radius: blastRadius, counts, problems, files, changes,
 };
 writeJson(path.join(dir, 'report.json'), report);
-writeFileSync(path.join(dir, 'review.html'), briefHtml(report, new Map(data.changes.map((c) => [c.id, c.diff])), { theme: arg(process.argv.slice(2), '--theme'), mode: arg(process.argv.slice(2), '--mode'), intro: arg(process.argv.slice(2), '--intro') !== 'off' }));
+writeFileSync(path.join(dir, 'review.html'), briefHtml(report, new Map(data.changes.map((c) => [c.id, c.diff])), { theme: arg(process.argv.slice(2), '--theme'), density: arg(process.argv.slice(2), '--density'), mode: arg(process.argv.slice(2), '--mode'), intro: arg(process.argv.slice(2), '--intro') !== 'off' }));
 
 // ---------- brief.md ----------
 

@@ -173,6 +173,7 @@ node $ATTN/render.mjs                             # writes report.json, brief.md
 |---|---|---|
 | `--run <dir>` | A run folder | The latest run |
 | `--theme` | `attn`, `contrast` | `attn` |
+| `--density` | `compact`, `comfortable` | `compact` |
 | `--mode` | `auto`, `light`, `dark` | `auto` (a saved choice in the browser wins) |
 | `--intro` | `off` | The brand intro plays |
 

@@ -31,7 +31,7 @@ export const css = `
 .mode { display:flex; margin:0 0 6px; padding:3px; border:1px solid var(--line); border-radius:999px; background:var(--surface); min-width:0; }
 .mode legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .mode input { position:absolute; opacity:0; pointer-events:none; }
-.mode label { flex:1; text-align:center; padding:4px 10px; border-radius:999px; font-size:13px; color:var(--muted); cursor:pointer; }
+.mode label { flex:1; text-align:center; padding:3px 10px; border-radius:999px; font-size:var(--text-small); color:var(--muted); cursor:pointer; }
 .mode input:checked + label { background:var(--ink); color:var(--bg); font-weight:600; }
 .mode input:focus-visible + label { outline:2px solid var(--link); outline-offset:1px; }
 `;

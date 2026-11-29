@@ -34,14 +34,14 @@ ${loud ? `<div class="under">${why(view, c)}</div>` : brief(view, c)}${
 export const css = `
 .change { scroll-margin-top:16px; }
 .change:target { outline:2px solid var(--ink); outline-offset:1px; }
-.change > summary { list-style:none; display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; padding:13px 20px; background:var(--head); cursor:pointer; }
+.change > summary { list-style:none; display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; padding:var(--pad-y) var(--pad-x); background:var(--head); cursor:pointer; }
 .change > summary::-webkit-details-marker { display:none; }
 .change[open] > summary { border-bottom:1px solid var(--line); }
 .change > summary .path { font-weight:600; overflow-wrap:anywhere; } .change > summary .sub { color:var(--muted); }
 .change > summary .pill { margin-left:auto; }
 .change > summary:focus-visible { outline:2px solid var(--link); outline-offset:-2px; }
 ${TIERS.map((t) => `.change.${t} .hunks { border-left:6px solid var(--${t}); }`).join('\n')}
-.under { padding:0 20px 14px; border-bottom:1px solid var(--line); } .under .note { margin-top:14px; }
-.plain { padding:12px 20px 14px; color:var(--muted); margin:0; border-bottom:1px solid var(--line); } .plain a, .plain strong { color:var(--ink); }
-.empty { padding:14px 20px; color:var(--muted); margin:0; }
+.under { padding:0 var(--pad-x) var(--pad-y); border-bottom:1px solid var(--line); } .under .note { margin-top:var(--pad-y); }
+.plain { padding:var(--pad-y) var(--pad-x); color:var(--muted); margin:0; border-bottom:1px solid var(--line); } .plain a, .plain strong { color:var(--ink); }
+.empty { padding:var(--pad-y) var(--pad-x); color:var(--muted); margin:0; }
 `;
