@@ -19,10 +19,14 @@ export function repoRoot() {
   return git(['rev-parse', '--show-toplevel']).trim();
 }
 
+// Runs live in <repo>/.attn/runs/. Not inside .git: Claude Code treats .git as sensitive and refuses to
+// write there, which would stop the skill saving judgments.json. The folder ignores itself, so the
+// working tree stays clean and nothing in it can be committed by accident.
 export function attnDir() {
-  const gitDir = path.resolve(repoRoot(), git(['rev-parse', '--git-dir']).trim());
-  const dir = path.join(gitDir, 'attn');
+  const dir = path.join(repoRoot(), '.attn', 'runs');
   mkdirSync(dir, { recursive: true });
+  const ignore = path.join(dir, '.gitignore');
+  if (!existsSync(ignore)) writeFileSync(ignore, '*\n');
   return dir;
 }
 

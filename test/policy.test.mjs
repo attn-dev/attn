@@ -15,7 +15,7 @@ function review(basePolicy, headPolicy, tier = 'low') {
   repo.git('checkout', '-qb', 'feature');
   repo.commit({ ...FILES(2), ...(headPolicy === undefined ? {} : { '.attn/policy.yml': headPolicy }) });
   repo.run('collect.mjs', '--base', 'main', '--head', 'feature');
-  const runFolder = readFileSync(join(repo.dir, '.git/attn/latest'), 'utf8').trim();
+  const runFolder = readFileSync(join(repo.dir, '.attn/runs/latest'), 'utf8').trim();
   const judgments = repo.latest('changes.json').changes.filter((c) => !c.proven && c.status !== 'deleted')
     .map((c) => ({ id: c.id, tier, reason: 'Because.', look_at: [`${c.file}:1`] }));
   writeFileSync(join(runFolder, 'judgments.json'), JSON.stringify({ rubric_version: 'v1', judgments }));

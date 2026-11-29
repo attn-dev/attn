@@ -13,7 +13,7 @@ repo.commit({ 'README.md': '# app\nMore.\n', ...Object.fromEntries(names.map((n)
 repo.run('collect.mjs', '--base', 'main', '--head', 'feature');
 after(repo.cleanup);
 
-const runFolder = readFileSync(join(repo.dir, '.git/attn/latest'), 'utf8').trim();
+const runFolder = readFileSync(join(repo.dir, '.attn/runs/latest'), 'utf8').trim();
 const idOf = (file) => repo.latest('changes.json').changes.find((c) => c.file === file).id;
 const headCommit = repo.git('rev-parse', 'feature').trim();
 const judge = (file, fields) => ({ id: idOf(file), reason: 'Because.', look_at: [], ...fields });

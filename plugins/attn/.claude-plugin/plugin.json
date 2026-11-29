@@ -1,5 +1,5 @@
 {
   "name": "attn",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Attention for what's at stake: sorts a pull request's changes by how much human judgment they need, with cited evidence."
 }

@@ -63,3 +63,16 @@ test('show: a missing file or a bad range fails loudly', () => {
   assert.throws(() => facts('show', 'src/auth/tokens.js', '5', '2'), /Usage/);
   assert.throws(() => facts('explode'), /Usage/);
 });
+
+test('refs, history and owners take several arguments in one call', () => {
+  const out = facts('refs', 'issueToken', 'nothingCallsThis');
+  assert.match(out, /^34 references to issueToken[\s\S]*\n\nNo references to nothingCallsThis/);
+  assert.match(facts('owners', 'db/schema.sql', 'docs/a.md'), /@dba[\s\S]*\n\ndocs\/a\.md: @writers/);
+  assert.match(facts('history', 'src/auth/tokens.js', 'docs/a.md'), /tokens\.js: 4 commits[\s\S]*\n\ndocs\/a\.md: 1 commits/);
+});
+
+test('runs are written under .attn/runs, outside .git, and leave the working tree clean', () => {
+  assert.match(repo.latest('changes.json').target.head, /^[0-9a-f]{40}$/);
+  assert.equal(repo.git('status', '--porcelain').trim(), '');
+  assert.equal(repo.git('ls-files', '--others', '--exclude-standard').trim(), '');
+});
