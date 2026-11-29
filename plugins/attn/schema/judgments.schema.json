@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "attn judgments",
+  "description": "What the model writes after reading changes.json. One entry per change that collect did not prove low. render.mjs merges this with changes.json; proven changes can't be overridden.",
+  "type": "object",
+  "required": ["rubric_version", "judgments"],
+  "properties": {
+    "rubric_version": { "type": "string", "examples": ["v1"] },
+    "pr_summary": { "type": "string", "description": "One plain sentence: what this PR does." },
+    "judgments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "tier", "reason", "look_at"],
+        "properties": {
+          "id": { "type": "string", "description": "The change id from changes.json, e.g. c-9f3c1a2e." },
+          "tier": { "enum": ["critical", "high", "medium", "low"] },
+          "title": { "type": "string", "description": "A few words naming the change, e.g. 'TokenResponse field rename'." },
+          "behaviour": { "type": "string", "description": "One sentence: what the system does differently after this change." },
+          "reason": { "type": "string", "description": "Why it matters at this tier: one or two sentences a reviewer can act on." },
+          "look_at": {
+            "type": "array",
+            "description": "Exact places to read, as path:line or path:start-end. Required for critical, high and medium; low needs at least one.",
+            "items": { "type": "string", "pattern": "^[^\\s:]+:[0-9]+(-[0-9]+)?$" }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kind", "text", "cite"],
+              "properties": {
+                "kind": { "enum": ["refs", "history", "owners", "tests", "code", "policy"] },
+                "text": { "type": "string" },
+                "cite": { "type": "string", "description": "path:line, path:start-end, or a commit hash. Evidence without a valid cite is dropped." }
+              }
+            }
+          },
+          "reviewers": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "attn",
+  "owner": {
+    "name": "attn"
+  },
+  "plugins": [
+    {
+      "name": "attn",
+      "source": "./plugins/attn",
+      "description": "Shows which changes in a pull request need your judgment and proves which ones don't. Run /attn:review on a PR or branch to get a short, cited brief: critical and high changes first, and a file map of what to read."
+    }
+  ]
+}
